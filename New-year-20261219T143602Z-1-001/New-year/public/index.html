@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Путешествие по году — Новогодняя игра</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- ===== LOGIN SCREEN ===== -->
+  <div id="login-screen" class="screen active">
+    <div class="login-card">
+      <div class="char-preview" id="login-preview"></div>
+      <h1 class="login-title">🎄 Путешествие</h1>
+      <p class="login-subtitle">по миру нашей компании</p>
+
+      <div class="form-group">
+        <label for="char-select">Выбери своего персонажа</label>
+        <select id="char-select">
+          <option value="">— выбери имя —</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="password-input">Уникальный пароль</label>
+        <input type="password" id="password-input" placeholder="Введи пароль" autocomplete="off">
+      </div>
+
+      <button class="btn btn-block" id="login-btn">Войти в игру</button>
+      <p class="error-msg" id="login-error"></p>
+
+      <p style="margin-top:20px;font-size:0.7rem;color:#666;">
+        Пароли-заглушки: egor2025 / karina2025 / lina2025 / nastya2025 / misha2025 / bobr2025
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== INTRO DIALOGUE (first time) ===== -->
+  <div id="intro-overlay" class="overlay">
+    <div class="dialog-box">
+      <div class="dialog-header">
+        <div class="dialog-avatar" style="background:#f39c12;">🦫</div>
+        <div class="dialog-name">Бобр</div>
+      </div>
+      <div class="dialog-text" id="intro-text">
+        Привет! Я подготовил для тебя целое путешествие...
+      </div>
+      <div class="dialog-actions">
+        <button class="btn" id="intro-next-btn">Далее</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAP SCREEN ===== -->
+  <div id="map-screen" class="screen">
+    <div class="hud">
+      <div class="hud-left">
+        <span class="hud-name" id="hud-char-name">Игрок</span>
+      </div>
+      <div class="hud-right">
+        <button class="hud-btn" id="btn-gallery">Галерея</button>
+        <button class="hud-btn" id="btn-logout">Выход</button>
+      </div>
+    </div>
+
+    <div class="map-container" id="map-container">
+      <div class="map-world" id="map-world">
+        <!-- SVG path between nodes -->
+        <svg class="map-path" id="map-path" width="100%" height="100%" preserveAspectRatio="none"></svg>
+        <!-- Location nodes will be injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LEVEL / TASK OVERLAY ===== -->
+  <div id="level-overlay" class="overlay">
+    <div class="dialog-box" id="level-dialog">
+      <div class="dialog-header">
+        <div class="dialog-avatar" id="level-avatar">📍</div>
+        <div>
+          <div class="dialog-name" id="level-title">Локация</div>
+          <div style="font-size:0.75rem;color:#888;" id="level-type">Тип</div>
+        </div>
+      </div>
+      <div class="dialog-text" id="level-description">Описание уровня...</div>
+      <div id="level-goal" style="font-size:0.85rem;color:var(--gold);margin-bottom:14px;"></div>
+      
+      <!-- Dynamic content area (quiz / minigame / choice) -->
+      <div id="level-content"></div>
+
+      <div class="dialog-actions" id="level-actions">
+        <button class="btn btn-secondary" id="level-close-btn">Закрыть</button>
+        <button class="btn" id="level-start-btn">Начать</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RESULT / MEDIA OVERLAY ===== -->
+  <div id="result-overlay" class="overlay">
+    <div class="dialog-box">
+      <div class="dialog-header">
+        <div class="dialog-avatar">📸</div>
+        <div class="dialog-name">Воспоминание</div>
+      </div>
+      <div class="dialog-text" id="result-text">
+        Здесь появятся фото/видео после прохождения задания.
+      </div>
+      <div id="result-media" style="margin-bottom:14px;text-align:center;min-height:80px;background:#0a1a2a;border:2px solid #333;display:flex;align-items:center;justify-content:center;color:#555;">
+        [Плейсхолдер медиа]
+      </div>
+      <div class="dialog-actions">
+        <button class="btn" id="result-continue-btn">Продолжить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FINALE OVERLAY ===== -->
+  <div id="finale-overlay" class="overlay">
+    <div class="dialog-box">
+      <div class="dialog-header">
+        <div class="dialog-avatar" style="background:#f39c12;">🦫</div>
+        <div class="dialog-name">Бобр</div>
+      </div>
+      <div class="dialog-text" id="finale-text">
+        Какой насыщенный год...
+      </div>
+      <div class="dialog-actions">
+        <button class="btn" id="finale-next-btn">Далее</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GALLERY SCREEN ===== -->
+  <div id="gallery-screen" class="screen">
+    <div class="hud">
+      <div class="hud-left">
+        <span class="hud-name">Галерея</span>
+      </div>
+      <div class="hud-right">
+        <button class="hud-btn" id="gallery-back-btn">← Назад</button>
+      </div>
+    </div>
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- items injected -->
+    </div>
+    <p class="text-center" style="color:#666;font-size:0.8rem;margin-top:20px;" id="gallery-empty">
+      Пока пусто. Проходи уровни и ищи пасхалки!
+    </p>
+  </div>
+
+  <!-- ===== COMPLETE MENU ===== -->
+  <div id="complete-screen" class="screen">
+    <div class="login-card">
+      <h1 class="login-title" style="font-size:1.4rem;">🎉 Путешествие пройдено!</h1>
+      <p class="login-subtitle">Можешь перепройти, чтобы найти пасхалки, или заглянуть в галерею</p>
+      <ul class="menu-list">
+        <li><button class="btn btn-block" id="replay-btn">Перепройти игру</button></li>
+        <li><button class="btn btn-block btn-secondary" id="complete-gallery-btn">Галерея</button></li>
+        <li><button class="btn btn-block btn-secondary" id="complete-map-btn">К карте</button></li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

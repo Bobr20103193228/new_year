@@ -1,0 +1,14 @@
+{
+  "name": "new-year-game",
+  "version": "1.0.0",
+  "description": "2D pixel-art New Year company journey game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {}
+}
